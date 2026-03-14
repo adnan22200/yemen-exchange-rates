@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <title>لوحة التحكم</title>
+  <meta name="robots" content="noindex,nofollow" />
+  <link rel="stylesheet" href="/css/style.css" />
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <% if (logoPath) { %>
+        <img src="<%= logoPath %>" alt="أيقونة لوحة التحكم" class="brand-icon small" />
+      <% } else { %>
+        <img src="/img/logo_left.png" alt="أيقونة لوحة التحكم" class="brand-icon small" />
+      <% } %>
+      <h2>لوحة التحكم</h2>
+    </div>
+    <form method="POST" action="<%= ADMIN_PATH %>/logout">
+      <button type="submit">تسجيل الخروج</button>
+    </form>
+  </header>
+
+  <main>
+    <% if (message) { %>
+      <div class="alert alert-success"><%= message %></div>
+    <% } %>
+    <% if (error) { %>
+      <div class="alert alert-error"><%= error %></div>
+    <% } %>
+
+    <section class="form-card">
+      <h3>إحصائيات الزوار</h3>
+      <ul>
+        <li>إجمالي الزيارات: <strong><%= (stats && stats.totalVisits) || 0 %></strong></li>
+        <li>زيارات اليوم: <strong><%= (stats && stats.todayVisits) || 0 %></strong></li>
+        <li>الزوار الفريدون (حسب IP): <strong><%= (stats && stats.uniqueVisitors) || 0 %></strong></li>
+        <li>الزوار الفريدون اليوم: <strong><%= (stats && stats.todayUniqueVisitors) || 0 %></strong></li>
+      </ul>
+      <p style="font-size:12px;color:#555;">ملاحظة: يتم تجاهل البوتات تلقائيًا، والتمييز بين الزوار يعتمد على عنوان الـIP.</p>
+    </section>
+
+    <!-- داخل القالب dashboard.ejs: قسم روابط التواصل الاجتماعي بدون أيقونات -->
+    <section class="form-card">
+      <h3>روابط التواصل الاجتماعي</h3>
+      <form method="POST" action="<%= ADMIN_PATH %>/social">
+        <div class="form-group">
+          <label>فيسبوك</label>
+          <input type="url" name="facebook" placeholder="https://facebook.com/..." value="<%= (social && social.facebook) || '' %>" />
+        </div>
+        <div class="form-group">
+          <label>واتساب</label>
+          <input type="url" name="whatsapp" placeholder="https://wa.me/..." value="<%= (social && social.whatsapp) || '' %>" />
+        </div>
+        <div class="form-group">
+          <label>تيليجرام</label>
+          <input type="url" name="telegram" placeholder="https://t.me/..." value="<%= (social && social.telegram) || '' %>" />
+        </div>
+        <div class="form-group">
+          <label>إنستقرام</label>
+          <input type="url" name="instagram" placeholder="https://instagram.com/..." value="<%= (social && social.instagram) || '' %>" />
+        </div>
+        <div class="form-group">
+          <label>منصة إكس</label>
+          <input type="url" name="x" placeholder="https://x.com/..." value="<%= (social && social.x) || '' %>" />
+        </div>
+        <button type="submit">حفظ الروابط</button>
+      </form>
+
+      <% if (social && (social.facebook || social.whatsapp || social.telegram || social.instagram || social.x)) { %>
+        <div class="social-links" style="margin-top:10px;">
+          <span>روابط حالية:</span>
+          <% if (social.facebook) { %>
+            <a href="<%= social.facebook %>" target="_blank" rel="noopener">فيسبوك</a>
+          <% } %>
+          <% if (social.whatsapp) { %>
+            <a href="<%= social.whatsapp %>" target="_blank" rel="noopener">واتساب</a>
+          <% } %>
+          <% if (social.telegram) { %>
+            <a href="<%= social.telegram %>" target="_blank" rel="noopener">تيليجرام</a>
+          <% } %>
+          <% if (social.instagram) { %>
+            <a href="<%= social.instagram %>" target="_blank" rel="noopener">إنستقرام</a>
+          <% } %>
+          <% if (social.x) { %>
+            <a href="<%= social.x %>" target="_blank" rel="noopener">منصة إكس</a>
+          <% } %>
+        </div>
+      <% } %>
+    </section>
+    </section>
+    <section class="form-card">
+      <h3>إضافة سعر صرف جديد</h3>
+      <form method="POST" action="<%= ADMIN_PATH %>/rate">
+        <div class="form-group">
+          <label>المحافظة</label>
+          <input type="text" name="province" placeholder="مثال: صنعاء" required />
+        </div>
+        <div class="form-group">
+          <label>العملة</label>
+          <input type="text" name="currency_code" placeholder="مثال: USD" required />
+        </div>
+        <div class="form-group">
+          <label>سعر الشراء</label>
+          <input type="number" name="buy_price" step="0.0001" placeholder="مثال: 550.00" required />
+        </div>
+        <div class="form-group">
+          <label>سعر البيع</label>
+          <input type="number" name="sell_price" step="0.0001" placeholder="مثال: 560.00" required />
+        </div>
+        <button type="submit">إضافة</button>
+      </form>
+    </section>
+    <section>
+      <h3>الأسعار الحالية</h3>
+      <table>
+        <thead>
+          <tr>
+            <th>المحافظة</th>
+            <th>العملة</th>
+            <th>سعر الشراء</th>
+            <th>سعر البيع</th>
+            <th>التاريخ</th>
+            <th>الإجراءات</th>
+          </tr>
+        </thead>
+        <tbody>
+          <% if (rates && rates.length) { %>
+            <% rates.forEach(r => { %>
+              <tr>
+                <td><%= r.country_name %></td>
+                <td><%= r.currency_code %></td>
+                <td><%= r.buy_price %></td>
+                <td><%= r.sell_price %></td>
+                <td><%= r.created_at %></td>
+                <td>
+                  <a href="<%= ADMIN_PATH %>/rate/<%= r.id %>/edit">تعديل</a>
+                  <form method="POST" action="<%= ADMIN_PATH %>/rate/<%= r.id %>/delete" style="display:inline;" onsubmit="return confirm('هل أنت متأكد من الحذف؟');">
+                    <button type="submit">حذف</button>
+                  </form>
+                </td>
+              </tr>
+            <% }); %>
+          <% } else { %>
+            <tr>
+              <td colspan="6" style="text-align:center;">لا توجد بيانات بعد.</td>
+            </tr>
+          <% } %>
+        </tbody>
+      </table>
+    </section>
+  </main>
+</body>
+</html>

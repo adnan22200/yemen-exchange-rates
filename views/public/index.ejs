@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <title>اسعار الصرف في اليمن</title>
+  <link rel="stylesheet" href="/css/style.css" />
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <% if (logoPath) { %>
+        <img src="<%= logoPath %>" alt="شعار" class="brand-icon" />
+      <% } %>
+      <h1>اسعار الصرف في اليمن</h1>
+    </div>
+    <nav>
+      <ul>
+        <li><a href="/">الرئيسية</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <section>
+      <!-- جزء جدول الأسعار في الصفحة العامة -->
+      <table>
+        <thead>
+          <tr>
+            <th>المحافظة</th>
+            <th>العملة</th>
+            <th>سعر الشراء</th>
+            <th>سعر البيع</th>
+            <th>التاريخ</th>
+          </tr>
+        </thead>
+        <tbody>
+          <% if (rates && rates.length) { %>
+            <% rates.forEach(r => { %>
+              <tr>
+                <td><%= r.country_name %></td>
+                <td><%= r.currency_code %></td>
+                <td><%= r.buy_price %></td>
+                <td><%= r.sell_price %></td>
+                <td><%= r.created_at %></td>
+              </tr>
+            <% }); %>
+          <% } else { %>
+            <tr>
+              <td colspan="5" style="text-align:center;">لا توجد بيانات بعد.</td>
+            </tr>
+          <% } %>
+
+      </table>
+    </section>
+  </main>
+
+  <footer>
+    <% if (social && (social.facebook || social.whatsapp || social.telegram || social.instagram || social.x)) { %>
+      <div class="social-links">
+        <span>تابعنا:</span>
+        <% if (social.facebook) { %>
+          <a href="<%= social.facebook %>" target="_blank" rel="noopener">فيسبوك</a>
+        <% } %>
+        <% if (social.whatsapp) { %>
+          <a href="<%= social.whatsapp %>" target="_blank" rel="noopener">واتساب</a>
+        <% } %>
+        <% if (social.telegram) { %>
+          <a href="<%= social.telegram %>" target="_blank" rel="noopener">تيليجرام</a>
+        <% } %>
+        <% if (social.instagram) { %>
+          <a href="<%= social.instagram %>" target="_blank" rel="noopener">إنستقرام</a>
+        <% } %>
+        <% if (social.x) { %>
+          <a href="<%= social.x %>" target="_blank" rel="noopener">منصة إكس</a>
+        <% } %>
+      </div>
+    <% } %>
+    <p>© <%= new Date().getFullYear() %> اسعار الصرف في اليمن</p>
+  </footer>
+</body>
+</html>

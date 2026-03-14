@@ -1,0 +1,159 @@
+body {
+  font-family: "Tahoma", Arial, sans-serif;
+  background: #000;
+  color: #eee;
+  margin: 0;
+  padding: 0;
+}
+
+header, footer {
+  background: #111;
+  border-bottom: 1px solid #222;
+  padding: 15px 20px;
+}
+
+h1, h2, h3 {
+  margin: 10px 0;
+}
+
+nav ul {
+  list-style: none;
+  padding: 0;
+}
+nav li {
+  display: inline-block;
+  margin-inline-start: 10px;
+}
+
+main {
+  padding: 20px;
+}
+
+/* علامة الموقع مع الأيقونة */
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.brand-icon {
+  width: 72px;   /* تكبير بسيط لشعار الموقع العام */
+  height: 72px;
+  border-radius: 0;        /* إبقائه مربّعًا */
+  object-fit: cover;       /* ملء المربع بشكل متناسق */
+  border: 1px solid #333;  /* خط خفيف ليكون أوضح على الخلفية الداكنة */
+}
+.brand-icon.small {
+  width: 64px;   /* تكبير بسيط لشعار لوحة التحكم */
+  height: 64px;
+  border-radius: 0;
+  object-fit: cover;
+  border: 1px solid #333;
+}
+/* يمكن تعديل القيم حسب رغبتك */
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  background: #111;
+}
+table th, table td {
+  border: 1px solid #333;
+  padding: 8px;
+  text-align: center;
+  color: #eee;
+}
+table thead th {
+  background: #1a1a1a;
+}
+
+.center-box {
+  display: flex;
+  min-height: 70vh;
+  align-items: center;
+  justify-content: center;
+}
+
+.form-card {
+  background: #111;
+  border: 1px solid #222;
+  border-radius: 6px;
+  padding: 15px;
+  max-width: 600px;
+}
+
+.form-group input {
+  width: 100%;
+  padding: 8px;
+  background: #0d0d0d;
+  color: #eee;
+  border: 1px solid #333;
+  border-radius: 4px;
+}
+
+.form-group {
+  margin-bottom: 10px;
+}
+.form-group input {
+  width: 100%;
+  padding: 8px;
+  border: 1px solid #ddd;
+  border-radius: 4px;
+}
+
+button {
+  background: #007bff;
+  color: #fff;
+  border: 0;
+  border-radius: 4px;
+  padding: 8px 12px;
+  cursor: pointer;
+}
+button:hover {
+  background: #0069d9;
+}
+
+.alert {
+  padding: 10px;
+  border-radius: 4px;
+  margin-bottom: 10px;
+}
+.alert-error {
+  background: #ffe1e1;
+  color: #b10000;
+}
+.alert-success {
+  background: #e1ffea;
+  color: #006b2e;
+}
+
+.social-links {
+  display: flex;
+  gap: 10px;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;
+  margin: 10px 0;
+}
+
+.social-links a {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-inline-end: 10px;
+}
+
+.social-icon {
+  width: 20px;
+  height: 20px;
+  object-fit: contain;
+  vertical-align: middle;
+}
+.social-links a:hover {
+  color: #0b5ed7;
+  border-bottom-color: transparent;
+}
+
+.social-emoji {
+  font-size: 18px;
+  line-height: 1;
+}

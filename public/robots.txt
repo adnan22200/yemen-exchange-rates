@@ -1,0 +1,7 @@
+User-agent: *
+User-agent: *
+# لا تدرج المسارات السرية هنا. إذا استخدمت `ADMIN_PATH` سريًا فلا تقم بإضافته في هذا الملف.
+# بعد النشر استبدل `YOUR_DOMAIN_OR_CLOUD_RUN_URL` بالرابط الحقيقي للخدمة.
+Disallow: /admin
+
+Sitemap: https://YOUR_DOMAIN_OR_CLOUD_RUN_URL/sitemap.xml
